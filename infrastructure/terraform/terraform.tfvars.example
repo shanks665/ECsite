@@ -1,0 +1,23 @@
+# Project Configuration
+project_name = "ecommerce"
+environment  = "dev"
+aws_region   = "ap-northeast-1"
+
+# Network Configuration
+vpc_cidr = "10.0.0.0/16"
+
+# RDS Configuration
+db_instance_class    = "db.t3.micro"
+db_allocated_storage = 20
+db_username          = "postgres"
+db_password          = "CHANGE_ME_IN_PRODUCTION"
+
+# ElastiCache Configuration
+redis_node_type = "cache.t3.micro"
+
+# Tags
+tags = {
+  Project     = "ecommerce"
+  Environment = "dev"
+  ManagedBy   = "Terraform"
+}

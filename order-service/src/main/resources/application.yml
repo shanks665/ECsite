@@ -1,0 +1,89 @@
+spring:
+  application:
+    name: order-service
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5434/orderdb
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  
+  # RabbitMQ設定
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: admin
+    password: admin
+  
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: Asia/Tokyo
+
+server:
+  port: 8083
+
+# 外部サービスURL
+services:
+  user-service:
+    url: http://localhost:8081
+  product-service:
+    url: http://localhost:8082
+
+# RabbitMQキュー名
+rabbitmq:
+  queue:
+    order-created: order.created
+    order-updated: order.updated
+  exchange:
+    order: order.exchange
+  routing-key:
+    order-created: order.created.key
+    order-updated: order.updated.key
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  level:
+    com.ecommerce.orderservice: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+  datasource:
+    url: jdbc:postgresql://order-db:5432/orderdb
+  rabbitmq:
+    host: rabbitmq
+
+services:
+  user-service:
+    url: http://user-service:8081
+  product-service:
+    url: http://product-service:8082
